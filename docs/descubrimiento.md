@@ -2,6 +2,8 @@
 
 Especificación de producto para [A1–H3](../ROADMAP.md). Describe el resultado previsto. Los nombres de campos internos y la distribución de pestañas se decidirán al revisar el código de Enhanced.
 
+La [guía de tarjetas](tarjetas.md) especifica las filas de Inicio y Explorar, las ilustraciones y la interacción en móvil y tableta.
+
 ## Contrato de consulta
 
 Codex y Claude deben acordar este intercambio antes de modificar modelos compartidos. Reutilizar los modelos existentes donde sea posible. La interfaz debe poder trabajar con un proveedor ficticio que devuelva las mismas páginas y estados que el real.
@@ -82,7 +84,7 @@ En catálogos mixtos, priorizar correspondencias de obra verificadas y etiquetas
 
 Ofrecer empezar, importar Enhanced o recuperar una copia de Sakura. El usuario puede omitir preferencias y conexión con AniList. Valores iniciales propuestos para perfiles nuevos, sujetos a validación de usabilidad, son interfaz y sinopsis en idioma del sistema, títulos en romaji, audio japonés, subtítulos del sistema, protección de spoilers y contenido adulto oculto. Una importación válida tiene prioridad sobre esos valores.
 
-Orden inicial editable del Inicio. Banner destacado, continuar viendo, emisiones de hoy, tendencias, temporada actual, próximos estrenos, recomendaciones personales, películas, mejor valorados y clásicos. Omitir filas que requieren historial cuando falte. Priorizar el próximo episodio y ocultar miniaturas o sinopsis reveladoras.
+Aplicar el [orden inicial editable de Inicio y Explorar](tarjetas.md). La fila de Temporadas permite cambiar el año desde Inicio. Mantener disponibles las filas adicionales de películas, mejor valorados y clásicos. Omitir filas que requieren historial cuando falte. Priorizar el próximo episodio y ocultar miniaturas o sinopsis reveladoras.
 
 En Ajustes, separar preferencias cotidianas de opciones avanzadas de fuentes, proveedores, integraciones, red y reproducción. Mantener importar y exportar al alcance del perfil básico. El acceso a Calendario desde Explorar puede probarse antes de decidir una pestaña independiente.
 

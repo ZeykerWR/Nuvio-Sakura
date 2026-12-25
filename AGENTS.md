@@ -15,6 +15,7 @@ Codex y Claude usan este archivo como guía común. Lee [README.md](README.md) p
 - Conserva `com.zeykerwr.nuvio.sakura` con sufijo `.debug` en pruebas. Mantén los espacios de nombres internos para facilitar futuras fusiones.
 - Filtra en presentación. Preserva los identificadores de origen, los catálogos AIOmetadata, el orden, los nombres, la paginación y los datos sincronizados. Comprueba películas, series, OVAs, ONAs y especiales. Mantén IPTV fuera de la interfaz.
 - El descubrimiento, las temporadas históricas y futuras y las fichas deben funcionar sin cuenta ni AIOmetadata. Usa [la especificación de descubrimiento](docs/descubrimiento.md) y cita el identificador de tarea de [ROADMAP.md](ROADMAP.md) al coordinar cambios.
+- Para Inicio y Explorar sigue la [guía de tarjetas](docs/tarjetas.md). Usa ilustraciones propias y títulos localizables en Compose. Conserva la personalización de Enhanced y las imágenes importadas.
 - Prefiere AniList en perfiles nuevos. Respeta las preferencias existentes y el funcionamiento sin sesión. No inventes equivalencias entre temporadas o episodios.
 - Mantén la lectura directa de `nuvio_settings_config` v1 de Enhanced 1.1.0, valores tipados, JSON anidado y campos desconocidos. Las colecciones tienen un formato independiente con portadas y carpetas.
 - Nunca incluyas copias reales, tokens, claves, URLs privadas o propiedades locales en Git, mensajes de diagnóstico, capturas, pruebas ni APK. Usa datos inventados y dominios .invalid.

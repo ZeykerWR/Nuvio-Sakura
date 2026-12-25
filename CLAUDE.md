@@ -10,6 +10,6 @@ Consulta [CONTRIBUTING.md](CONTRIBUTING.md) y [ROADMAP.md](ROADMAP.md). Trabaja 
 
 Consulta primero el reparto de [ROADMAP.md](ROADMAP.md) en la última revisión de main. Tu tarea asignada es [R1 · Anime4K](docs/anime4k.md). Conserva tu rama actual y revisa con Codex las preferencias del reproductor que afectan a las copias v1.
 
-Tras R1, la siguiente colaboración propuesta es [T1 · Temporadas](docs/descubrimiento.md#temporadas). Antes de empezar, comprueba que sigue libre y acuerda el [contrato de consulta](docs/descubrimiento.md#contrato-de-consulta) con Codex. Puedes probar el selector con datos ficticios mientras Codex integra AniList. No cambies en paralelo el cliente, la navegación ni el importador sin coordinarlo.
+Tras R1, la siguiente colaboración propuesta es [T1 · Temporadas](docs/descubrimiento.md#temporadas). Antes de empezar, comprueba que sigue libre y acuerda el [contrato de consulta](docs/descubrimiento.md#contrato-de-consulta) con Codex. Sigue la [guía de tarjetas](docs/tarjetas.md#temporadas) para el prototipo. Prepara las cuatro estaciones en 16:9, el selector de año en cabecera, «Todo el año» y el indicador «Actual». Prueba el componente con datos ficticios en móvil y tableta mientras Codex integra AniList. No cambies en paralelo el cliente, la navegación ni el importador sin coordinarlo.
 
 Al terminar, deja en la PR el commit listo para integrar, las pruebas ejecutadas y cualquier contrato que deba conocer Codex. Mantén aquí solo instrucciones propias de Claude.

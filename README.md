@@ -14,7 +14,7 @@ Sakura es una edición independiente de [Nuvio Mobile Enhanced](https://github.c
 
 La primera experiencia que queremos ofrecer es abrir **Explorar → Temporadas**, elegir cualquier año y recorrer invierno, primavera, verano, otoño o el año completo sin instalar AIOmetadata ni iniciar sesión. **Próximos estrenos** reunirá las obras anunciadas para lo que queda de año, el siguiente y las que aún no tienen fecha. El calendario mostrará la emisión de episodios en hora local.
 
-Consulta la [especificación de descubrimiento](docs/descubrimiento.md) para ver cómo se podrán convertir los filtros en catálogos de Inicio.
+La [guía visual de tarjetas](docs/tarjetas.md) recoge el diseño previsto de Inicio y Explorar, desde las cuatro estaciones ilustradas hasta los accesos por estudios y décadas. Consulta la [especificación de descubrimiento](docs/descubrimiento.md) para ver cómo se podrán convertir los filtros en catálogos de Inicio.
 
 ## Qué cambia hoy
 

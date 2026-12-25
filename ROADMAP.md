@@ -4,7 +4,7 @@
 
 **Primera entrega visible** — Desde una instalación limpia, entrar en Explorar → Temporadas, elegir primavera de 2024, abrir una película y volver a la misma posición. Cambiar a «Lo que queda de año» y consultar estrenos futuros. Todo el recorrido debe funcionar sin AIOmetadata ni sesión de AniList.
 
-[Especificación de descubrimiento](docs/descubrimiento.md) · [Prueba de migración](docs/migracion.md) · [Anime4K](docs/anime4k.md) · [Trabajo en paralelo](CONTRIBUTING.md)
+[Guía visual de tarjetas](docs/tarjetas.md) · [Especificación de descubrimiento](docs/descubrimiento.md) · [Prueba de migración](docs/migracion.md) · [Anime4K](docs/anime4k.md) · [Trabajo en paralelo](CONTRIBUTING.md)
 
 ## Estado y reparto
 
@@ -45,16 +45,16 @@ Esta línea tiene prioridad de publicación. Puede avanzar a la vez que el descu
 
 El primer recorrido combina A1, F1, T1 y T2. Se puede prototipar la interfaz antes de disponer de red. Los detalles de filtros, fechas y casos de prueba están en [Descubrimiento](docs/descubrimiento.md).
 
-- [ ] **T1 · Temporadas.** Selector por década y año, invierno, primavera, verano, otoño y todo el año. Incluir histórico y años futuros anunciados. Volver de una ficha debe conservar filtros, año y desplazamiento.
+- [ ] **T1 · Temporadas.** Prototipar la [fila ilustrada compartida](docs/tarjetas.md#temporadas) en móvil y tableta. Selector en cabecera por década y año, invierno, primavera, verano, otoño y todo el año. Incluir histórico y años futuros anunciados. Volver de una ficha debe conservar filtros, año y desplazamiento.
 - [ ] **T2 · Próximos estrenos.** Próximos 7 y 30 días, resto de año, siguiente año, películas, secuelas, obras nuevas, más esperados y sin fecha. Separar fechas incompletas y evitar duplicados al cambiar de año.
-- [ ] **T3 · Exploración avanzada.** Con T1 y T2, compartir filtros, orden, rankings, estudios, géneros, etiquetas y selección aleatoria. Añadir filtros personales cuando exista biblioteca. Comprobar varias páginas, resultados vacíos y limpieza de filtros.
+- [ ] **T3 · Exploración avanzada.** Implementar las [filas de categorías](docs/tarjetas.md) con temáticas, demografía, décadas y fichas de estudios. Verificar la cobertura de cada filtro. Con T1 y T2, compartir filtros, orden, rankings, estudios, géneros, etiquetas y selección aleatoria. Añadir filtros personales cuando exista biblioteca. Comprobar varias páginas, resultados vacíos y limpieza de filtros.
 - [ ] **T4 · Calendario.** Con A1, emisiones diarias y semanales de episodios, zona horaria del dispositivo, cuenta atrás y estados emitido o pendiente. Con B1, filtrar por seguimiento y progreso. No prometer disponibilidad en una fuente por la hora de emisión.
 
 ## 3 · Inicio, biblioteca y primera apertura
 
 - [ ] **B1 · Biblioteca y seguimiento.** Con A2, probar OAuth de AniList junto a Enhanced, biblioteca local sin cuenta, estados, puntuaciones, progreso, reanudación, desconexión y reconciliación sin duplicados. Respetar proveedores elegidos. Activar «Tus próximos estrenos» y «Solo los que sigo».
-- [ ] **H1 · Inicio nativo.** Con T1, T2 y F1, poblar Inicio sin complementos. Añadir filas de emisiones y progreso al integrar T4 y B1. Reutilizar el banner y la personalización de Enhanced. Ocultar filas vacías y evitar spoilers.
-- [ ] **H2 · Añadir a Inicio.** Con T3 y H1, guardar una consulta dinámica, renombrarla, moverla, ocultarla, usarla como banner y eliminarla. Con M2, probar persistencia por perfil y exportación sin romper v1 ni confundirla con colecciones.
+- [ ] **H1 · Inicio nativo.** Seguir el [orden de filas y las proporciones](docs/tarjetas.md#formatos), con ilustraciones WebP originales y texto localizable. Con T1, T2 y F1, poblar Inicio sin complementos. Añadir filas de emisiones y progreso al integrar T4 y B1. Reutilizar el banner y la personalización de Enhanced. Ocultar filas vacías y evitar spoilers.
+- [ ] **H2 · Añadir a Inicio.** Permitir añadir filas completas de Explorar, personalizar ilustraciones por perfil y restaurarlas. Con T3 y H1, guardar una consulta dinámica, renombrarla, moverla, ocultarla, usarla como banner y eliminarla. Con M2, probar persistencia por perfil y exportación sin romper v1 ni confundirla con colecciones.
 - [ ] **H3 · Bienvenida.** Con M2 y H1, permitir empezar, importar Enhanced o restaurar Sakura. Preferencias y conexión a AniList omitibles. Explicar cómo añadir fuentes solo al intentar reproducir sin ninguna. Probar el recorrido básico sin cuenta y el avanzado con AIOmetadata.
 
 ## 4 · Experiencia de anime y reproducción
