@@ -10,6 +10,12 @@ Sakura es una edición independiente de [Nuvio Mobile Enhanced](https://github.c
 
 [Estado de la APK](https://github.com/ZeykerWR/Nuvio-Sakura/actions/workflows/sakura.yml) · [Hoja de ruta](ROADMAP.md) · [Guía de colaboración](CONTRIBUTING.md)
 
+## Hacia dónde va Sakura
+
+La primera experiencia que queremos ofrecer es abrir **Explorar → Temporadas**, elegir cualquier año y recorrer invierno, primavera, verano, otoño o el año completo sin instalar AIOmetadata ni iniciar sesión. **Próximos estrenos** reunirá las obras anunciadas para lo que queda de año, el siguiente y las que aún no tienen fecha. El calendario mostrará la emisión de episodios en hora local.
+
+Consulta la [especificación de descubrimiento](docs/descubrimiento.md) para ver cómo se podrán convertir los filtros en catálogos de Inicio.
+
 ## Qué cambia hoy
 
 | Área | Implementado en el código de Sakura |
