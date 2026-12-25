@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_anime_limit_resolution">Por encima de 1080p se usa Rápido.</string>
+    <string name="player_anime_limit_dropped_frames">Se ha bajado porque el vídeo perdía fotogramas. Elige otro modo para volver a intentarlo.</string>
+    <string name="player_anime_limit_heat">Se ha bajado mientras el móvil esté caliente.</string>
+    <string name="player_anime_limit_exoplayer">ExoPlayer solo tiene Rápido. Cambia a libmpv para usar los demás modos.</string>
+</resources>

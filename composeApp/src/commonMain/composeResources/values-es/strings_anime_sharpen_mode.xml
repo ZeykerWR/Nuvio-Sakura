@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_anime_sharpen_mode_title">Modo de nitidez de líneas</string>
+    <string name="player_anime_sharpen_mode_desc">Elige entre calidad de imagen y fluidez.</string>
+    <string name="player_anime_sharpen_mode_performance">Rendimiento</string>
+    <string name="player_anime_sharpen_mode_balanced">Equilibrado</string>
+    <string name="player_anime_sharpen_mode_quality">Calidad</string>
+</resources>

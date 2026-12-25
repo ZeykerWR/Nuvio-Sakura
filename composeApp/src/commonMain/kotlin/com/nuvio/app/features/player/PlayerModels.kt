@@ -326,6 +326,7 @@ data class PlayerPlaybackSnapshot(
     val castAvailable: Boolean = false,
     val castDeviceName: String? = null,
     val animeEnhancement: AnimeEnhancementStatus? = null,
+    val animeEnhancementLimit: AnimeEnhancementLimit? = null,
     val discTitles: List<PlayerDiscTitle> = emptyList(),
     val activeDiscTitleIndex: Int = -1,
     val discExtraPlaying: Boolean = false,
@@ -343,6 +344,14 @@ data class PlayerDiscTitle(
     val audioLanguages: List<String> = emptyList(),
     val subtitleLanguages: List<String> = emptyList(),
 )
+
+/** Why the player runs a lighter Anime4K preset than the chosen one. */
+enum class AnimeEnhancementLimit {
+    Resolution,
+    DroppedFrames,
+    Heat,
+    ExoPlayer,
+}
 
 data class AnimeEnhancementStatus(
     val lineSharpen: Boolean,

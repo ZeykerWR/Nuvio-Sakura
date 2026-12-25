@@ -3,6 +3,7 @@ package com.nuvio.app.features.player.anime
 import android.app.Application
 import android.content.Context
 import com.nuvio.app.core.sync.encodeSyncBoolean
+import com.nuvio.app.features.player.AndroidPlaybackEngine
 import com.nuvio.app.features.player.PlayerSettingsRepository
 import com.nuvio.app.features.player.PlayerSettingsStorage
 import kotlinx.serialization.json.buildJsonObject
@@ -60,5 +61,33 @@ class AnimeSettingsDeviceLocalTest {
         PlayerSettingsStorage.replaceFromSyncPayload(buildJsonObject {})
         assertEquals(true, PlayerSettingsStorage.loadAndroidAnimeUpscaleEnabled())
         assertEquals(false, PlayerSettingsStorage.loadAndroidAnimeLineSharpenEnabled())
+    }
+
+    @Test
+    fun olderSwitchesBecomeTheFastPreset() {
+        PlayerSettingsStorage.saveAndroidAnimeUpscaleEnabled(true)
+        PlayerSettingsRepository.ensureLoaded()
+        assertEquals(1, PlayerSettingsRepository.uiState.value.animePresetIndex)
+    }
+
+    @Test
+    fun turningThePresetOffIsNotUndoneByTheOlderSwitches() {
+        PlayerSettingsStorage.saveAndroidAnimeUpscaleEnabled(true)
+        PlayerSettingsRepository.ensureLoaded()
+        PlayerSettingsRepository.setAnimePresetIndex(0)
+        assertEquals(false, PlayerSettingsStorage.loadAndroidAnimeUpscaleEnabled())
+        PlayerSettingsRepository.clearLocalState()
+        PlayerSettingsRepository.ensureLoaded()
+        assertEquals(0, PlayerSettingsRepository.uiState.value.animePresetIndex)
+    }
+
+    @Test
+    fun animeUsesTheAutomaticEngineUnlessOneWasChosen() {
+        PlayerSettingsRepository.ensureLoaded()
+        assertEquals(AndroidPlaybackEngine.Auto, PlayerSettingsRepository.uiState.value.androidPlaybackEngine)
+        PlayerSettingsRepository.clearLocalState()
+        PlayerSettingsStorage.saveAndroidPlaybackEngine(AndroidPlaybackEngine.ExoPlayer.name)
+        PlayerSettingsRepository.ensureLoaded()
+        assertEquals(AndroidPlaybackEngine.ExoPlayer, PlayerSettingsRepository.uiState.value.androidPlaybackEngine)
     }
 }

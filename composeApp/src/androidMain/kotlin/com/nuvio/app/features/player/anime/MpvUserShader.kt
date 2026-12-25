@@ -31,6 +31,7 @@ internal object MpvUserShaderParser {
     private const val DIRECTIVE_PREFIX = "//!"
     private const val MAIN = "MAIN"
     private const val HOOKED = "HOOKED"
+    private const val NATIVE = "NATIVE"
 
     fun parse(source: String): List<MpvUserShaderPass> {
         val passes = mutableListOf<MpvUserShaderPass>()
@@ -85,7 +86,7 @@ internal object MpvUserShaderParser {
         input: MpvTextureSize,
         output: MpvTextureSize,
     ): MpvShaderPlan {
-        val textures = mutableMapOf(MAIN to input)
+        val textures = mutableMapOf(MAIN to input, NATIVE to input)
         val planned = mutableListOf<MpvPlannedPass>()
         passes.forEach { pass ->
             if (pass.hook != MAIN) return@forEach

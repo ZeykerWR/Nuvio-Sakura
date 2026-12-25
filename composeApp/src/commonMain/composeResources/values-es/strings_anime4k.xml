@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_playback_section_anime_enhancement">MEJORA DE ANIME</string>
+    <string name="player_anime4k_badge_sharpen">Nitidez</string>
+    <string name="player_anime4k_status_active">Activo: %1$s</string>
+    <string name="player_anime4k_status_inactive">Activado, pero sin efecto en este vídeo</string>
+    <string name="player_anime4k_status_off">Desactivado</string>
+</resources>

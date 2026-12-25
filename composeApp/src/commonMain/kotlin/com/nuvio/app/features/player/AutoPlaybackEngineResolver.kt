@@ -13,6 +13,7 @@ internal fun resolveAutoPlaybackEngine(
     contentTitle: String?,
     genres: List<String>,
     country: String?,
+    parentMetaId: String? = null,
 ): AndroidPlaybackEngine? {
     if (playbackEngineSetting != AndroidPlaybackEngine.Auto) return null
 
@@ -28,7 +29,7 @@ internal fun resolveAutoPlaybackEngine(
         return AndroidPlaybackEngine.ExoPlayer
     }
 
-    if (isAnimeContent(videoId, genres, country)) return AndroidPlaybackEngine.Libmpv
+    if (isAnimeContent(videoId, genres, country) || isAnimeContent(parentMetaId, genres, country)) return AndroidPlaybackEngine.Libmpv
 
     return AndroidPlaybackEngine.ExoPlayer
 }

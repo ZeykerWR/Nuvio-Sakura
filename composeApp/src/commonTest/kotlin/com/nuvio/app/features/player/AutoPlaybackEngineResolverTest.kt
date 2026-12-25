@@ -229,6 +229,12 @@ class AutoPlaybackEngineResolverTest {
         assertEquals(AndroidPlaybackEngine.ExoPlayer, resolve(videoId = "", title = ""))
     }
 
+    @Test
+    fun animeParentIdSelectsLibmpvWhenTheEpisodeIdDoesNotSayAnime() {
+        assertEquals(AndroidPlaybackEngine.Libmpv, resolve(videoId = "tt0388629:1:1", parentMetaId = "kitsu:12"))
+        assertEquals(AndroidPlaybackEngine.ExoPlayer, resolve(videoId = "tt0388629:1:1", parentMetaId = "tt0388629"))
+    }
+
     private fun resolve(
         setting: AndroidPlaybackEngine = AndroidPlaybackEngine.Auto,
         videoId: String? = null,
@@ -238,6 +244,7 @@ class AutoPlaybackEngineResolverTest {
         title: String? = null,
         genres: List<String> = emptyList(),
         country: String? = null,
+        parentMetaId: String? = null,
     ): AndroidPlaybackEngine? = resolveAutoPlaybackEngine(
         playbackEngineSetting = setting,
         videoId = videoId,
@@ -247,5 +254,6 @@ class AutoPlaybackEngineResolverTest {
         contentTitle = title,
         genres = genres,
         country = country,
+        parentMetaId = parentMetaId,
     )
 }

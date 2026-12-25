@@ -78,7 +78,7 @@ data class PlayerSettingsUiState(
     val assSubtitleStyle: SubtitleStyleState = SubtitleStyleState.DEFAULT,
     val streamReuseLastLinkEnabled: Boolean = false,
     val streamReuseLastLinkCacheHours: Int = 24,
-    val androidPlaybackEngine: AndroidPlaybackEngine = AndroidPlaybackEngine.ExoPlayer,
+    val androidPlaybackEngine: AndroidPlaybackEngine = AndroidPlaybackEngine.Auto,
     val autoSwitchPlaybackEngineOnError: Boolean = true,
     val streamAutoPlayFallbackOnFailure: Boolean = false,
     val streamAutoPlayFallbackMaxSources: Int = DEFAULT_SOURCE_FALLBACK_MAX_SOURCES,
@@ -231,7 +231,7 @@ object PlayerSettingsRepository {
     private var assSubtitleStyle = SubtitleStyleState.DEFAULT
     private var streamReuseLastLinkEnabled = false
     private var streamReuseLastLinkCacheHours = 24
-    private var androidPlaybackEngine = AndroidPlaybackEngine.ExoPlayer
+    private var androidPlaybackEngine = AndroidPlaybackEngine.Auto
     private var autoSwitchPlaybackEngineOnError = true
     private var streamAutoPlayFallbackOnFailure = false
     private var streamAutoPlayFallbackMaxSources = DEFAULT_SOURCE_FALLBACK_MAX_SOURCES
@@ -370,7 +370,7 @@ object PlayerSettingsRepository {
         assSubtitleStyle = SubtitleStyleState.DEFAULT
         streamReuseLastLinkEnabled = false
         streamReuseLastLinkCacheHours = 24
-        androidPlaybackEngine = AndroidPlaybackEngine.ExoPlayer
+        androidPlaybackEngine = AndroidPlaybackEngine.Auto
         autoSwitchPlaybackEngineOnError = true
         streamAutoPlayFallbackOnFailure = false
         streamAutoPlayFallbackMaxSources = DEFAULT_SOURCE_FALLBACK_MAX_SOURCES
@@ -552,7 +552,7 @@ object PlayerSettingsRepository {
         streamReuseLastLinkCacheHours = PlayerSettingsStorage.loadStreamReuseLastLinkCacheHours() ?: 24
         androidPlaybackEngine = PlayerSettingsStorage.loadAndroidPlaybackEngine()
             ?.let { runCatching { AndroidPlaybackEngine.valueOf(it) }.getOrNull() }
-            ?: AndroidPlaybackEngine.ExoPlayer
+            ?: AndroidPlaybackEngine.Auto
         autoSwitchPlaybackEngineOnError = PlayerSettingsStorage.loadAutoSwitchPlaybackEngineOnError() ?: true
         streamAutoPlayFallbackOnFailure = PlayerSettingsStorage.loadStreamAutoPlayFallbackOnFailure() ?: false
         streamAutoPlayFallbackMaxSources = PlayerSettingsStorage.loadStreamAutoPlayFallbackMaxSources()
@@ -570,7 +570,9 @@ object PlayerSettingsRepository {
         androidAnimeLineSharpenEnabled = PlayerSettingsStorage.loadAndroidAnimeLineSharpenEnabled() ?: false
         androidAnimeSharpenMode = (PlayerSettingsStorage.loadAndroidAnimeSharpenMode() ?: AnimeSharpenModeQuality)
             .coerceIn(AnimeSharpenModePerformance, AnimeSharpenModeQuality)
-        animePresetIndex = PlayerSettingsStorage.loadAnimePresetIndex() ?: 0
+        // Before the presets, Android had one switch for the upscaler and one for the sharpener.
+        animePresetIndex = PlayerSettingsStorage.loadAnimePresetIndex()?.coerceIn(0, 3)
+            ?: if (androidAnimeUpscaleEnabled || androidAnimeLineSharpenEnabled) 1 else 0
         animeAllMedia = PlayerSettingsStorage.loadAnimeAllMedia() ?: false
         androidExoChaptersEnabled = PlayerSettingsStorage.loadAndroidExoChaptersEnabled() ?: false
         chapterTitleEnabled = PlayerSettingsStorage.loadChapterTitleEnabled() ?: true
@@ -1153,22 +1155,6 @@ object PlayerSettingsRepository {
         PlayerSettingsStorage.saveAndroidLibmpvYuv420pEnabled(enabled)
     }
 
-    fun setAndroidAnimeUpscaleEnabled(enabled: Boolean) {
-        ensureLoaded()
-        if (androidAnimeUpscaleEnabled == enabled) return
-        androidAnimeUpscaleEnabled = enabled
-        publish()
-        PlayerSettingsStorage.saveAndroidAnimeUpscaleEnabled(enabled)
-    }
-
-    fun setAndroidAnimeLineSharpenEnabled(enabled: Boolean) {
-        ensureLoaded()
-        if (androidAnimeLineSharpenEnabled == enabled) return
-        androidAnimeLineSharpenEnabled = enabled
-        publish()
-        PlayerSettingsStorage.saveAndroidAnimeLineSharpenEnabled(enabled)
-    }
-
     fun setAndroidAnimeSharpenMode(mode: Int) {
         ensureLoaded()
         val coerced = mode.coerceIn(AnimeSharpenModePerformance, AnimeSharpenModeQuality)
@@ -1183,8 +1169,14 @@ object PlayerSettingsRepository {
         val coerced = index.coerceIn(0, 3)
         if (animePresetIndex == coerced) return
         animePresetIndex = coerced
+        // Keep the older switches in step: settings backups carry them, not the preset.
+        val enabled = coerced > 0
+        androidAnimeUpscaleEnabled = enabled
+        androidAnimeLineSharpenEnabled = enabled
         publish()
         PlayerSettingsStorage.saveAnimePresetIndex(coerced)
+        PlayerSettingsStorage.saveAndroidAnimeUpscaleEnabled(enabled)
+        PlayerSettingsStorage.saveAndroidAnimeLineSharpenEnabled(enabled)
     }
 
     fun setAnimeAllMedia(enabled: Boolean) {
