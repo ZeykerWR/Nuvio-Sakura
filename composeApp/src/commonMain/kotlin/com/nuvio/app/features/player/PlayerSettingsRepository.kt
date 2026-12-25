@@ -570,9 +570,11 @@ object PlayerSettingsRepository {
         androidAnimeLineSharpenEnabled = PlayerSettingsStorage.loadAndroidAnimeLineSharpenEnabled() ?: false
         androidAnimeSharpenMode = (PlayerSettingsStorage.loadAndroidAnimeSharpenMode() ?: AnimeSharpenModeQuality)
             .coerceIn(AnimeSharpenModePerformance, AnimeSharpenModeQuality)
-        // Before the presets, Android had one switch for the upscaler and one for the sharpener.
-        animePresetIndex = PlayerSettingsStorage.loadAnimePresetIndex()?.coerceIn(0, 3)
-            ?: if (androidAnimeUpscaleEnabled || androidAnimeLineSharpenEnabled) 1 else 0
+        animePresetIndex = reconcileAnimePreset(
+            savedPreset = PlayerSettingsStorage.loadAnimePresetIndex(),
+            upscaleSwitch = PlayerSettingsStorage.loadAndroidAnimeUpscaleEnabled(),
+            sharpenSwitch = PlayerSettingsStorage.loadAndroidAnimeLineSharpenEnabled(),
+        )
         animeAllMedia = PlayerSettingsStorage.loadAnimeAllMedia() ?: false
         androidExoChaptersEnabled = PlayerSettingsStorage.loadAndroidExoChaptersEnabled() ?: false
         chapterTitleEnabled = PlayerSettingsStorage.loadChapterTitleEnabled() ?: true
@@ -1968,3 +1970,14 @@ const val AnimeSharpenModeQuality = 2
 const val MinSeekPreviewMakers = 1
 const val MaxSeekPreviewMakers = 6
 const val DefaultSeekPreviewMakers = 2
+
+/**
+ * Settings backups carry the two older switches, not the preset. Choosing a preset writes both
+ * switches, so when they disagree with it a backup was restored and the switches win.
+ */
+internal fun reconcileAnimePreset(savedPreset: Int?, upscaleSwitch: Boolean?, sharpenSwitch: Boolean?): Int {
+    val preset = savedPreset?.coerceIn(0, 3)
+    if (upscaleSwitch == null && sharpenSwitch == null) return preset ?: 0
+    val enabled = upscaleSwitch == true || sharpenSwitch == true
+    return if (enabled) preset?.takeIf { it > 0 } ?: 1 else 0
+}

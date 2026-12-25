@@ -82,6 +82,27 @@ class AnimeSettingsDeviceLocalTest {
     }
 
     @Test
+    fun aRestoredBackupOverridesTheSavedPreset() {
+        PlayerSettingsRepository.setAnimePresetIndex(3)
+        PlayerSettingsRepository.setAnimePresetIndex(0)
+        restoreSwitches(true)
+        assertEquals(1, PlayerSettingsRepository.uiState.value.animePresetIndex)
+
+        PlayerSettingsRepository.setAnimePresetIndex(3)
+        restoreSwitches(true)
+        assertEquals(3, PlayerSettingsRepository.uiState.value.animePresetIndex)
+
+        restoreSwitches(false)
+        assertEquals(0, PlayerSettingsRepository.uiState.value.animePresetIndex)
+    }
+
+    private fun restoreSwitches(enabled: Boolean) {
+        PlayerSettingsStorage.saveAndroidAnimeUpscaleEnabled(enabled)
+        PlayerSettingsStorage.saveAndroidAnimeLineSharpenEnabled(enabled)
+        PlayerSettingsRepository.onProfileChanged()
+    }
+
+    @Test
     fun animeUsesTheAutomaticEngineUnlessOneWasChosen() {
         PlayerSettingsRepository.ensureLoaded()
         assertEquals(AndroidPlaybackEngine.Auto, PlayerSettingsRepository.uiState.value.androidPlaybackEngine)
