@@ -19,6 +19,8 @@ Codex y Claude deben acordar este intercambio antes de modificar modelos compart
 | Estado | Carga inicial, datos, actualización, vacío, sin red, error o límite temporal | Conservar resultados previos al actualizar y ofrecer reintento. Ignorar respuestas de consultas descartadas |
 | Fuente | Identificadores originales del complemento, referencia externa y correspondencia de episodio cuando esté verificada | Consultar las fuentes al reproducir. Una ficha pública es útil aunque no haya enlaces disponibles |
 
+**Propuesta en código** — El contrato está en [DiscoveryModels.kt](../composeApp/src/commonMain/kotlin/com/nuvio/app/features/discovery/DiscoveryModels.kt). `AniListSeasonProvider` conecta la pantalla con `SeasonCatalog`. Falta un proveedor para las consultas de próximos estrenos. Un proveedor implementa `DiscoveryProvider.page(query, page)` y devuelve las páginas tal como llegan. `DiscoveryPager` elimina duplicados, aplica los filtros que falten, descarta respuestas antiguas y conserva resultados y desplazamiento por consulta. `SeasonBrowser` y `UpcomingBrowser` deben vivir más que la pantalla para recuperar la posición al volver de una ficha.
+
 **Primera tarea de interfaz para Claude tras R1** — Preparar T1 con un proveedor ficticio y pruebas del selector. Limitar los cambios a los componentes de Temporadas y sus pruebas. Codex integra el acceso desde Explorar, la navegación y el proveedor real. Coordinar traducciones y firmas de componentes en la PR. No duplicar el cliente GraphQL ni acoplar la pantalla a una cuenta.
 
 ## Temporadas

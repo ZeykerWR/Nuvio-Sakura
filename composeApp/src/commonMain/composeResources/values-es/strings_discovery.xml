@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discovery_seasons_title">Temporadas de anime</string>
+    <string name="discovery_season_winter">Invierno</string>
+    <string name="discovery_season_spring">Primavera</string>
+    <string name="discovery_season_summer">Verano</string>
+    <string name="discovery_season_fall">Otoño</string>
+    <string name="discovery_season_with_year">%1$s de %2$d</string>
+    <string name="discovery_current_season">Actual</string>
+    <string name="discovery_whole_year">Todo el año</string>
+    <string name="discovery_previous_year">Año anterior</string>
+    <string name="discovery_next_year">Año siguiente</string>
+    <string name="discovery_choose_year">Elegir año</string>
+    <string name="discovery_format_all">Todo</string>
+    <string name="discovery_format_tv">TV</string>
+    <string name="discovery_format_tv_short">TV corta</string>
+    <string name="discovery_format_movie">Película</string>
+    <string name="discovery_format_movies">Películas</string>
+    <string name="discovery_format_ova">OVA</string>
+    <string name="discovery_format_ona">ONA</string>
+    <string name="discovery_format_special">Especial</string>
+    <string name="discovery_format_specials">Especiales</string>
+    <string name="discovery_episodes_short">%1$d ep.</string>
+    <string name="discovery_empty_title">Aún no hay nada aquí</string>
+    <string name="discovery_empty_season">No hay títulos para esta selección. Prueba con otra temporada o formato.</string>
+    <string name="discovery_empty_future">Todavía no se ha anunciado nada para esta selección.</string>
+    <string name="discovery_paused_title">Sin coincidencias por ahora</string>
+    <string name="discovery_paused_message">Quedan más títulos por revisar.</string>
+    <string name="discovery_load_more">Cargar más</string>
+    <string name="discovery_error_title">No se han podido cargar los títulos</string>
+    <string name="discovery_error_message">Vuelve a intentarlo en un momento.</string>
+    <string name="discovery_error_rate_limited">Demasiadas peticiones. Espera un minuto y vuelve a intentarlo.</string>
+    <string name="discovery_upcoming_title">Próximos estrenos</string>
+    <string name="discovery_window_7_days">7 días</string>
+    <string name="discovery_window_30_days">30 días</string>
+    <string name="discovery_window_rest_of_year">Resto de %1$d</string>
+    <string name="discovery_window_undated">Sin fecha</string>
+    <string name="discovery_filter_sequels">Secuelas</string>
+    <string name="discovery_filter_no_known_prequel">Sin precuela conocida</string>
+    <string name="discovery_most_anticipated">Más esperados</string>
+    <string name="discovery_ranking_header">Por popularidad</string>
+    <string name="discovery_group_no_day">Sin día confirmado</string>
+    <string name="discovery_group_no_season">Sin temporada confirmada</string>
+    <string name="discovery_group_no_year">Sin año confirmado</string>
+</resources>
