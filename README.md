@@ -1,3 +1,17 @@
+# Nuvio Sakura
+
+Edición Android de anime basada en [NuvioMobile-Enhanced](https://github.com/luqmanfadlli/NuvioMobile-Enhanced/tree/enhanced). En desarrollo. Consulta [ROADMAP.md](ROADMAP.md) y [Sakura Android](https://github.com/ZeykerWR/Nuvio-Sakura/actions/workflows/sakura.yml).
+
+## Migración desde Enhanced
+
+1. En Enhanced exporta los ajustes con datos sensibles si necesitas los complementos. Guarda el JSON en privado. Una copia que omite los complementos no permite reconstruirlos.
+2. En Sakura abre Ajustes, elige «Importar copia de Nuvio Enhanced» y selecciona el JSON en Android. Revisa la confirmación. Necesitas conexión para descargar los manifiestos.
+3. Para colecciones usa la importación independiente desde la gestión de colecciones. Las cuentas de seguimiento requieren autorización aparte.
+
+Las instrucciones siguientes pertenecen al proyecto de origen. Sus descargas corresponden a Enhanced.
+
+---
+
 <div align="center">
 
   <img src="https://nuvio.tv/assets/nuvio-app-logo-wordmark.webp" alt="Nuvio" width="320" />

@@ -151,6 +151,7 @@ internal fun LazyListScope.settingsRootContent(
             }
         }
     }
+    item { SettingsConfigBackupSection(isTablet = isTablet) }
     settingsFooterContent(isTablet = isTablet)
 }
 

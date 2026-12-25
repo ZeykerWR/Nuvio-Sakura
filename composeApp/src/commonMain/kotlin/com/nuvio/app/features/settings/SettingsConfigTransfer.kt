@@ -110,13 +110,9 @@ import kotlin.time.Clock
 
 internal object SettingsConfigTransfer {
     private const val PREFERRED_DOWNLOAD_RESOLUTION_KEY = "preferred_download_resolution"
-    private const val FORMAT = "nuvio_settings_config"
-    private const val VERSION = 1
-    private const val KEY_SETTINGS = "settings"
     private const val COLLECTION_KEY_PREFIX = "collection_"
     private const val DISMISSED_NEXT_UP_KEYS = "dismissedNextUpKeys"
     private const val DISCORD_APPLICATION_ID_KEY = "application_id"
-    private const val KEY_INCLUDES_SENSITIVE_DATA = "includes_sensitive_data"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val json = Json {
@@ -135,59 +131,40 @@ internal object SettingsConfigTransfer {
 
     fun export(includeCredentials: Boolean): String {
         ensureRepositoriesLoaded()
-        val root = buildJsonObject {
-            put("format", FORMAT)
-            put("version", VERSION)
-            put("app_version", AppVersionConfig.VERSION_NAME)
-            put("exported_at", Clock.System.now().toString())
-            put(KEY_INCLUDES_SENSITIVE_DATA, includeCredentials)
-            put(
-                KEY_SETTINGS,
-                buildJsonObject {
-                    put("theme", exportThemeSettings())
-                    put("poster_card_style", exportPayload(PosterCardStyleStorage.loadPayload()))
-                    put("custom_poster", exportCustomPosterSettings())
-                    put("card_depth_style", exportPayload(CardDepthStyleStorage.loadPayload()))
-                    put("player", exportPlayerSettings(includeCredentials))
-                    put("subtitle_auto_sync", exportAutoSyncSettings())
-                    put("stream_badges", exportStreamBadgeSettings())
-                    put("debrid", exportDebridSettings(includeCredentials))
-                    put("tmdb", exportTmdbSettings(includeCredentials))
-                    put("mdblist", exportMdbListSettings(includeCredentials))
-                    put("omdb", exportOmdbSettings(includeCredentials))
-                    put("meta_screen", exportPayload(MetaScreenSettingsStorage.loadPayload()))
-                    put("details", exportDetailsSettings())
-                    put("continue_watching", exportContinueWatchingSettings())
-                    put("library_display", exportPayload(LibraryDisplaySettingsStorage.loadPayload()))
-                    put("home", exportHomeSettings())
-                    put("general", exportGeneralSettings())
-                    put("p2p", exportP2pSettings())
-                    put("discord_rpc", exportDiscordSettings(includeCredentials))
-                    if (includeCredentials) {
-                        put("live_tv", exportLiveTvSettings())
-                        put("addons", exportAddons())
-                    }
-                    if (AppFeaturePolicy.pluginsEnabled) {
-                        put("plugins", exportPlugins())
-                    }
-                },
-            )
+        val settings = buildJsonObject {
+            put("theme", exportThemeSettings())
+            put("poster_card_style", exportPayload(PosterCardStyleStorage.loadPayload()))
+            put("custom_poster", exportCustomPosterSettings())
+            put("card_depth_style", exportPayload(CardDepthStyleStorage.loadPayload()))
+            put("player", exportPlayerSettings(includeCredentials))
+            put("subtitle_auto_sync", exportAutoSyncSettings())
+            put("stream_badges", exportStreamBadgeSettings())
+            put("debrid", exportDebridSettings(includeCredentials))
+            put("tmdb", exportTmdbSettings(includeCredentials))
+            put("mdblist", exportMdbListSettings(includeCredentials))
+            put("omdb", exportOmdbSettings(includeCredentials))
+            put("meta_screen", exportPayload(MetaScreenSettingsStorage.loadPayload()))
+            put("details", exportDetailsSettings())
+            put("continue_watching", exportContinueWatchingSettings())
+            put("library_display", exportPayload(LibraryDisplaySettingsStorage.loadPayload()))
+            put("home", exportHomeSettings())
+            put("general", exportGeneralSettings())
+            put("p2p", exportP2pSettings())
+            put("discord_rpc", exportDiscordSettings(includeCredentials))
+            if (includeCredentials) {
+                put("live_tv", exportLiveTvSettings())
+                put("addons", exportAddons())
+            }
+            if (AppFeaturePolicy.pluginsEnabled) {
+                put("plugins", exportPlugins())
+            }
         }
-        return json.encodeToString(JsonObject.serializer(), root)
-    }
-
-    fun parse(content: String): SettingsConfigImport? {
-        val root = runCatching {
-            json.parseToJsonElement(content.removePrefix("\uFEFF").trim()) as? JsonObject
-        }.getOrNull() ?: return null
-        if (root.string("format") != FORMAT) return null
-        if ((root.int("version") ?: 0) > VERSION) return null
-        val settings = root[KEY_SETTINGS] as? JsonObject ?: return null
-        return SettingsConfigImport(
-            settings = settings,
-            includesSensitiveData = root.boolean(KEY_INCLUDES_SENSITIVE_DATA) ?: root.boolean("includes_credentials") ?: false,
+        return SettingsBackupJson.encode(
+            settings, AppVersionConfig.VERSION_NAME, Clock.System.now().toString(), includeCredentials,
         )
     }
+
+    fun parse(content: String): SettingsConfigImport? = SettingsBackupJson.parse(content)
 
     fun startImport(settings: JsonObject) {
         if (_isImporting.value) return
@@ -315,9 +292,6 @@ internal object SettingsConfigTransfer {
 
     private fun exportPayload(payload: String?): JsonElement =
         JsonPrimitive(payload?.trim().orEmpty())
-
-    private fun JsonElement.payloadOrNull(): String? =
-        (this as? JsonPrimitive)?.contentOrNull?.trim()?.takeIf(String::isNotEmpty)
 
     private fun JsonObject.string(key: String): String? = (get(key) as? JsonPrimitive)?.contentOrNull
 
@@ -685,6 +659,7 @@ internal object SettingsConfigTransfer {
             }
             targetIndex += 1
         }
+        check(targetIndex == entries.size) { "Incomplete addon restore" }
     }
 
     private fun exportPlugins(): JsonObject {
@@ -1125,8 +1100,3 @@ internal object SettingsConfigTransfer {
         payload.decodeSyncBoolean("use_mal")?.let { MdbListSettingsStorage.saveUseMal(it) }
     }
 }
-
-internal class SettingsConfigImport(
-    val settings: JsonObject,
-    val includesSensitiveData: Boolean,
-)

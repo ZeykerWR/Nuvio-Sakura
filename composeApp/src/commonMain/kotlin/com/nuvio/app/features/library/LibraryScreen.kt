@@ -1,5 +1,6 @@
 package com.nuvio.app.features.library
 
+import com.nuvio.app.features.home.isSakuraAnime
 import com.nuvio.app.features.settings.librarySourceModeLabel
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material.icons.rounded.ArrowDropDown
@@ -218,10 +219,19 @@ fun LibraryScreen(
     onDownloadsClick: (() -> Unit)? = null,
     onOpenDownload: ((DownloadItem) -> Unit)? = null,
 ) {
-    val uiState by remember {
+    val rawUiState by remember {
         LibraryRepository.ensureLoaded()
         LibraryRepository.uiState
     }.collectAsStateWithLifecycle()
+    val uiState = remember(rawUiState) {
+        rawUiState.copy(
+            items = rawUiState.items.filter { it.isSakuraAnime() },
+            sections = rawUiState.sections.mapNotNull { section ->
+                val matches = section.items.filter { it.isSakuraAnime() }
+                if (matches.isEmpty()) null else section.copy(items = matches)
+            },
+        )
+    }
     val libraryPosterPattern by remember {
         CustomPosterUrlRepository.ensureLoaded()
         CustomPosterUrlRepository.pattern

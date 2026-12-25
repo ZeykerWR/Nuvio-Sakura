@@ -1,5 +1,7 @@
 package com.nuvio.app.features.catalog
 
+import com.nuvio.app.features.home.isSakuraAnime
+import com.nuvio.app.features.home.animeSource
 import com.nuvio.app.core.ui.background.appBackgroundCover
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -84,7 +86,12 @@ fun CatalogScreen(
     onPosterLongClick: ((MetaPreview) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
-    val uiState by CatalogRepository.uiState.collectAsStateWithLifecycle()
+    val rawUiState by CatalogRepository.uiState.collectAsStateWithLifecycle()
+    val uiState = remember(rawUiState, target) {
+        rawUiState.copy(
+            items = if (target.animeSource()) rawUiState.items else rawUiState.items.filter { it.isSakuraAnime() },
+        )
+    }
     val homeCatalogSettingsUiState by HomeCatalogSettingsRepository.uiState.collectAsStateWithLifecycle()
     val posterCardStyle = rememberPosterCardStyleUiState()
     val networkStatusUiState by NetworkStatusRepository.uiState.collectAsStateWithLifecycle()

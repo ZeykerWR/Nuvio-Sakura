@@ -1,0 +1,20 @@
+<resources>
+    <string name="settings_backup_section">COPIA DE SEGURIDAD</string>
+    <string name="settings_backup_include_sensitive">Incluir datos sensibles</string>
+    <string name="settings_backup_include_sensitive_description">Necesario para migrar complementos. El archivo puede contener claves y direcciones privadas. No lo compartas.</string>
+    <string name="settings_backup_export">Exportar ajustes</string>
+    <string name="settings_backup_export_description">Guarda ajustes y plugins. Las colecciones se exportan por separado. Las sesiones de seguimiento y la cuenta de Nuvio quedan fuera.</string>
+    <string name="settings_backup_export_done">Ajustes exportados</string>
+    <string name="settings_backup_export_failed">No se han podido exportar los ajustes</string>
+    <string name="settings_backup_import">Importar copia de Nuvio Enhanced</string>
+    <string name="settings_backup_import_description">Selecciona el archivo JSON de ajustes en tu dispositivo</string>
+    <string name="settings_backup_importing">Importando ajustes…</string>
+    <string name="settings_backup_import_confirm_title">¿Restaurar esta copia?</string>
+    <string name="settings_backup_import_confirm_message">La copia sustituirá los ajustes incluidos del perfil actual y añadirá los plugins que falten. Usa solo archivos de confianza.</string>
+    <string name="settings_backup_import_confirm_message_sensitive">La copia puede sustituir ajustes y claves del perfil actual e instalar complementos y plugins. Usa solo archivos de confianza.</string>
+    <string name="settings_backup_import_confirm_action">Importar</string>
+    <string name="settings_backup_import_done">Ajustes importados</string>
+    <string name="settings_backup_import_partial">Algunas secciones no se han podido restaurar</string>
+    <string name="settings_backup_import_failed">No se han podido importar los ajustes</string>
+    <string name="settings_backup_import_invalid">El archivo no es una copia de ajustes compatible de Nuvio</string>
+</resources>

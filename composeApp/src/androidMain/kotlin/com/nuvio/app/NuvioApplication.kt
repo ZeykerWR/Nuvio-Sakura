@@ -30,6 +30,8 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        // Upstream diagnostic messages can contain complete addon manifest URLs.
+        co.touchlab.kermit.Logger.setLogWriters(emptyList())
         DnsPlatform.initialize(this)
     }
 

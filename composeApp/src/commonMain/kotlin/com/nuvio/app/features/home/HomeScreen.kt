@@ -156,7 +156,13 @@ fun HomeScreen(
     val addonSignals by AddonRepository.uiState.collectMappedAsState { state ->
         state.addons.enabledAddons().toHomeAddonSignals()
     }
-    val homeUiState by HomeRepository.uiState.collectAsStateWithLifecycle()
+    val rawHomeUiState by HomeRepository.uiState.collectAsStateWithLifecycle()
+    val homeUiState = remember(rawHomeUiState) {
+        rawHomeUiState.copy(
+            sections = rawHomeUiState.sections.animeRows(),
+            heroItems = rawHomeUiState.heroItems.filter { it.isSakuraAnime() },
+        )
+    }
     HomeHeroMetaLoadEffect(homeUiState.heroItems)
     val homeSettingsUiState by remember {
         HomeCatalogSettingsRepository.snapshot()

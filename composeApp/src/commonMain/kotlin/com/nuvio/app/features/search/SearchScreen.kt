@@ -1,5 +1,7 @@
 package com.nuvio.app.features.search
 
+import com.nuvio.app.features.home.animeRows
+import com.nuvio.app.features.home.isSakuraAnime
 import androidx.compose.ui.graphics.Color
 import com.nuvio.app.core.ui.background.appBackgroundCover
 import androidx.compose.foundation.clickable
@@ -133,8 +135,20 @@ fun SearchScreen(
     }
 
     val addonsUiState by AddonRepository.uiState.collectAsStateWithLifecycle()
-    val uiState by SearchRepository.uiState.collectAsStateWithLifecycle()
-    val discoverUiState by SearchRepository.discoverUiState.collectAsStateWithLifecycle()
+    val rawUiState by SearchRepository.uiState.collectAsStateWithLifecycle()
+    val uiState = remember(rawUiState) {
+        rawUiState.copy(
+            sections = rawUiState.sections.animeRows(),
+        )
+    }
+    val rawDiscoverUiState by SearchRepository.discoverUiState.collectAsStateWithLifecycle()
+    val discoverUiState = remember(rawDiscoverUiState) {
+        rawDiscoverUiState.copy(
+            items = if (rawDiscoverUiState.selectedGenre.equals("anime", true) ||
+                rawDiscoverUiState.selectedCatalog?.catalogName?.contains("anime", true) == true
+            ) rawDiscoverUiState.items else rawDiscoverUiState.items.filter { it.isSakuraAnime() },
+        )
+    }
     val homeCatalogSettingsUiState by remember {
         HomeCatalogSettingsRepository.snapshot()
         HomeCatalogSettingsRepository.uiState

@@ -48,3 +48,6 @@ jobs:
           archive: false
           if-no-files-found: error
           retention-days: 7
+
+      - name: Test Sakura migration
+        run: ./gradlew :composeApp:testAndroidHostTest --tests '*Sakura*Test' -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore

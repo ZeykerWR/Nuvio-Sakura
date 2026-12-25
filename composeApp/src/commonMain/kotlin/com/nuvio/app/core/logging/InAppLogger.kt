@@ -51,8 +51,10 @@ object InAppLogger {
     fun warn(tag: String, message: String) = log(InAppLogLevel.Warn, tag, message)
     fun error(tag: String, message: String) = log(InAppLogLevel.Error, tag, message)
 
+    private val privateUrl = Regex("""(?i)[a-z][a-z0-9+.-]*://\S+""")
+
     fun log(level: InAppLogLevel, tag: String, message: String) {
-        val fullMessage = message.trim()
+        val fullMessage = privateUrl.replace(message.trim(), "<url>")
         if (fullMessage.isEmpty()) return
         val trimmedMessage = if (fullMessage.length <= MAX_LOG_MESSAGE_CHARS) {
             fullMessage
@@ -106,28 +108,8 @@ object InAppLogger {
         log(normalizedLevel, tag, message)
     }
 
-    fun redactUrl(url: String?, maxLength: Int = 180): String {
-        val raw = url?.trim().orEmpty()
-        if (raw.isEmpty()) return "<empty>"
-
-        val withoutQuery = raw.substringBefore('?').substringBefore('#')
-        val schemeSeparator = withoutQuery.indexOf("://")
-        val withoutCredentials = if (schemeSeparator >= 0) {
-            val prefix = withoutQuery.take(schemeSeparator + 3)
-            val rest = withoutQuery.drop(schemeSeparator + 3)
-            val slashIndex = rest.indexOf('/')
-            val authority = if (slashIndex >= 0) rest.take(slashIndex) else rest
-            val path = if (slashIndex >= 0) rest.drop(slashIndex) else ""
-            prefix + authority.substringAfter('@') + path
-        } else {
-            withoutQuery
-        }
-        return if (withoutCredentials.length <= maxLength) {
-            withoutCredentials
-        } else {
-            withoutCredentials.take(maxLength) + "…"
-        }
-    }
+    fun redactUrl(url: String?, maxLength: Int = 180): String =
+        if (url.isNullOrBlank()) "<empty>" else "<url>".take(maxLength.coerceAtLeast(0))
 
     fun headerKeys(headers: Map<String, String>?): String {
         val keys = headers.orEmpty().keys

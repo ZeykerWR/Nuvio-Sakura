@@ -351,10 +351,7 @@ internal fun MainAppContent(
         LaunchedEffect(libraryItems) {
             warmLibraryReleaseSchedule(libraryItems)
         }
-        val showLiveTvInNavigation by remember {
-            LiveTvRepository.ensureLoaded()
-            LiveTvRepository.uiState
-        }.collectMappedAsState { it.showInNavigation }
+        val showLiveTvInNavigation = false
         val libraryUiStateForBadge by LibraryRepository.uiState.collectAsStateWithLifecycle()
         val showLibraryBadge by remember {
             PosterCardStyleRepository.ensureLoaded()
