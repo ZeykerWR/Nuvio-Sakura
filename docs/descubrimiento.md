@@ -6,6 +6,8 @@ La [guía de tarjetas](tarjetas.md) especifica las filas de Inicio y Explorar, l
 
 ## Contrato de consulta
 
+La [auditoría de AniList](auditoria-anilist.md) recoge los puntos de integración existentes y la primera implementación para T1.
+
 Codex y Claude deben acordar este intercambio antes de modificar modelos compartidos. Reutilizar los modelos existentes donde sea posible. La interfaz debe poder trabajar con un proveedor ficticio que devuelva las mismas páginas y estados que el real.
 
 | Elemento | Información mínima | Regla |
@@ -30,7 +32,7 @@ Desde Explorar y un acceso directo en Inicio, abrir por defecto la temporada act
 | Verano | Julio a septiembre | SUMMER |
 | Otoño | Octubre a diciembre | FALL |
 
-- Consultar `Page.media` para anime con `seasonYear` y `season` cuando estén disponibles. Respetar la estación asignada por el proveedor. En «Todo el año» incluir obras con año conocido y estación pendiente, sin duplicarlas. Comprobar la cobertura real de fechas parciales antes de elegir la consulta.
+- Consultar `Page.media` para anime con `seasonYear` y `season` juntos. Para el año natural usar `startDate_like` y verificar la cobertura en el servicio. Respetar la estación asignada por el proveedor. En «Todo el año» incluir obras con año conocido y estación pendiente, sin duplicarlas. Comprobar la cobertura real de fechas parciales antes de elegir la consulta.
 - Separar «Comienzan esta temporada» y «Continúan en emisión». La segunda fila exige una emisión o intervalo confirmado. Evitar clasificar una obra antigua como estreno por seguir emitiéndose.
 - Mantener la estética de tarjetas de Enhanced. Mostrar formato, puntuación y episodios conocidos. Usar alternativas accesibles al color para la estación seleccionada. Probar móvil, tableta y rotación.
 
@@ -91,6 +93,6 @@ En Ajustes, separar preferencias cotidianas de opciones avanzadas de fuentes, pr
 ## Rendimiento y pruebas
 
 - Medir apertura en frío, vuelta desde ficha, desplazamiento y peticiones por pantalla frente a Enhanced en el mismo dispositivo. Cargar por páginas, agrupar peticiones y evitar una consulta por tarjeta.
-- Si las condiciones de cada proveedor lo permiten, ensayar caché de emisiones de 30 minutos, tendencias de 3 horas, temporadas de 12 horas y fichas de 7 días. Validar estos valores con mediciones. Separar datos privados por perfil e invalidarlos al cerrar sesión. Respetar límites, tiempos de reintento y cambios de programación.
+- Si las condiciones de cada proveedor lo permiten, ensayar caché de emisiones de 30 minutos, tendencias de 3 horas, temporadas de 15 minutos en memoria y fichas de 7 días. Validar estos valores con mediciones. Separar datos privados por perfil e invalidarlos al cerrar sesión. Respetar límites, tiempos de reintento y cambios de programación.
 - Probar con reloj y respuestas ficticias. Incluir cambio de año, medianoche local, horario de verano, estación desconocida, aplazamiento, duplicados, página inicial vacía tras filtrar, HTTP 429, falta de conexión y cambio rápido de pestaña.
 - Verificar instalación limpia sin cuenta, perfil importado con AIOmetadata y perfil conectado a AniList. Los tres pueden navegar por temporadas. Solo el perfil con una fuente compatible puede comprobar la reproducción.

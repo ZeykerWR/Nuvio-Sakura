@@ -4,13 +4,13 @@
 
 **Primera entrega visible** — Desde una instalación limpia, entrar en Explorar → Temporadas, elegir primavera de 2024, abrir una película y volver a la misma posición. Cambiar a «Lo que queda de año» y consultar estrenos futuros. Todo el recorrido debe funcionar sin AIOmetadata ni sesión de AniList.
 
-[Guía visual de tarjetas](docs/tarjetas.md) · [Especificación de descubrimiento](docs/descubrimiento.md) · [Prueba de migración](docs/migracion.md) · [Anime4K](docs/anime4k.md) · [Trabajo en paralelo](CONTRIBUTING.md)
+[Auditoría de AniList](docs/auditoria-anilist.md) · [Guía visual de tarjetas](docs/tarjetas.md) · [Especificación de descubrimiento](docs/descubrimiento.md) · [Prueba de migración](docs/migracion.md) · [Anime4K](docs/anime4k.md) · [Trabajo en paralelo](CONTRIBUTING.md)
 
 ## Estado y reparto
 
 | Línea | Responsable | Siguiente entrega |
 | --- | --- | --- |
-| M1–M3 · Migración y estabilidad | Codex | Recuperar las pruebas de CI y verificar la restauración real |
+| M1–M3 · Migración y estabilidad | Codex | CI recuperada. Verificar la restauración real y la privacidad |
 | A1–A3 · Datos de anime | Codex | Consultas públicas, identificadores y correspondencia con complementos |
 | R1 · Anime4K | Claude | Revisar su rama, probar los motores y documentar compatibilidad |
 | T1–T2 · Temporadas y estrenos | Propuesta para Claude después de R1 | Prototipo con datos ficticios sobre el contrato de A1. Codex integra la navegación y los datos reales |
@@ -21,7 +21,7 @@ Las letras identifican tareas. Una casilla marcada indica que existe evidencia e
 ### Punto de partida en main
 
 - [x] Importar [Enhanced 54630d1](https://github.com/luqmanfadlli/NuvioMobile-Enhanced/commit/54630d1a7547a8654fa128508fbc53d74c1a5c6c) con historial y GPL-3.0. Separar nombre e identificador Android.
-- [x] Generar y subir la [primera APK fullDebug de 8e0499dca](https://github.com/ZeykerWR/Nuvio-Sakura/actions/runs/51845146762). Firma e identificador comprobados. El paso posterior de pruebas falló al compilar pruebas heredadas.
+- [x] Generar y subir la [primera APK fullDebug de 8e0499dca](https://github.com/ZeykerWR/Nuvio-Sakura/actions/runs/51845146762). Firma e identificador comprobados. El fallo inicial al compilar pruebas heredadas se resolvió en M1.
 - [x] Exponer la importación desde Ajustes, ampliar el lector v1 y añadir pruebas con datos ficticios. Nueve pruebas aisladas superadas. Falta validar el recorrido en dispositivo.
 - [x] Aplicar un primer filtro visual de anime, ocultar los accesos principales a IPTV y preferir AniList en perfiles nuevos. Falta validar catálogos mixtos y autenticación.
 
@@ -29,13 +29,13 @@ Las letras identifican tareas. Una casilla marcada indica que existe evidencia e
 
 Esta línea tiene prioridad de publicación. Puede avanzar a la vez que el descubrimiento y Anime4K.
 
-- [ ] **M1 · CI.** Revisar los errores de compilación de pruebas heredadas, incluidos SmartDownloadsTest y NavigationSavedStateConfigurationTest. Actualizar los casos afectados sin desactivar pruebas. Cerrar cuando el flujo completo genere la APK y ejecute en verde las pruebas de migración y seguimiento.
+- [x] **M1 · CI.** [Ejecución correcta en 022c3f9](https://github.com/ZeykerWR/Nuvio-Sakura/actions/runs/51849326561). APK fullDebug generada y pruebas seleccionadas de migración, colecciones, seguimiento y temporadas superadas. Se corrigieron las incompatibilidades heredadas sin desactivar pruebas. La limpieza posterior avisa de que falta la URL de libass-android en .gitmodules. Revisar la referencia de upstream antes de inicializar submódulos.
 - [ ] **M2 · Restauración.** Ejecutar la [matriz de migración](docs/migracion.md) en Android con ambas apps instaladas. Usar una exportación ficticia de Enhanced 1.1.0, formato `nuvio_settings_config` v1. Comparar tras reiniciar complementos, activación, orden, nombres AIOmetadata, idiomas, apariencia, reproductor e integraciones. Probar datos tipados, anidados, desconocidos, red caída e importación repetida. Una copia incompatible debe dejar intacto el perfil.
 - [ ] **M3 · Colecciones y privacidad.** Importar, exportar y volver a importar colecciones independientes con portadas, carpetas, orígenes y extensiones. Auditar logs, APK, artefactos, actualizador y propiedades de compilación. Verificar que se avisa de datos sensibles y fallos parciales. Mantener las cuentas OAuth separadas.
 
 ## 1 · Descubrimiento sin configuración
 
-- [ ] **A1 · Cliente público AniList.** Reutilizar el cliente GraphQL de Enhanced. Acordar con quien implemente T1 el [contrato de consulta](docs/descubrimiento.md#contrato-de-consulta). Entregar páginas de datos de prueba y reales sin autenticación, caché y gestión de errores. Comprobar límites y condiciones del servicio antes de distribuir.
+- [ ] **A1 · Cliente público AniList.** Consultas de estación y año, caché limitada y pruebas con datos ficticios implementadas. [Contrato para T1 y riesgos](docs/auditoria-anilist.md). Pendiente validar en vivo la consulta anual, fechas parciales, paginación y límites compartidos con seguimiento. Revisar condiciones de uso antes de distribuir.
 - [ ] **A2 · Identidad y episodios.** Auditar AniListIdResolver y ARM. Evaluar MAL, Kitsu, IMDb, TMDB y fuentes de correspondencias adicionales según cobertura y licencia. Conservar IDs originales y distinguir obra, entrega y episodio. Probar una segunda temporada que empieza en el episodio 1, numeración continua, OVA, especial y película. Una coincidencia dudosa no debe iniciar otro episodio ni marcarlo como visto.
 - [ ] **A3 · Solo anime.** Con A2, completar el filtro en Inicio, Explorar, Biblioteca, Búsqueda, progreso, servidores y recomendaciones. Revisar rutas residuales de IPTV. Admitir catálogos marcados manualmente como anime y paginar los mixtos sin perder títulos. Comprobar que los filtros no cambian los datos exportados.
 - [ ] **F1 · Ficha básica y títulos.** Con A1, mostrar portada, banner, sinopsis, formatos, fechas, episodios conocidos, estudios, géneros, etiquetas, personajes, reparto, equipo, tráiler y puntuación cuando existan. Selector global inglés, romaji o japonés con alternativas. Buscar por alias y mantener el mismo título en todas las pantallas.
