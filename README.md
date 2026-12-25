@@ -28,7 +28,7 @@ Una película de anime puede llegar desde AIOmetadata como `movie` y una OVA com
 
 ## Probar Sakura
 
-Abre [Sakura Android](https://github.com/ZeykerWR/Nuvio-Sakura/actions/workflows/sakura.yml), elige una ejecución de `main` y busca **Nuvio-Sakura-debug.apk** en *Artifacts* cuando termine la compilación. GitHub requiere iniciar sesión para descargar el archivo. Es una compilación de prueba con firma de depuración. Una nueva ejecución puede usar una firma distinta. Guarda una copia antes de reinstalar.
+Abre [Sakura Android](https://github.com/ZeykerWR/Nuvio-Sakura/actions/workflows/sakura.yml), elige una ejecución de `main` y busca **androidApp-full-debug.apk** en *Artifacts* cuando termine la compilación. GitHub requiere iniciar sesión para descargar el archivo. Es una compilación de prueba con firma de depuración. Una nueva ejecución puede usar una firma distinta. Guarda una copia antes de reinstalar.
 
 Sakura no distribuye anime ni incluye cuentas personales. Necesitas tus propias fuentes y acceso autorizado al contenido.
 

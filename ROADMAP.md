@@ -1,11 +1,17 @@
 # Nuvio Sakura
 
+## Trabajo en paralelo
+
+- **Claude** · [Anime4K en Android](docs/anime4k.md). Motor, shaders, controles y rendimiento.
+- **Codex** · Migración, pruebas de compatibilidad, documentación y CI. Coordinar con Claude cualquier cambio de preferencias del reproductor.
+
 ## Primera APK
 
 - [x] Importar el historial de enhanced desde 54630d1 y conservar la licencia.
 - [x] Separar la identidad Android y configurar el flujo Sakura Android.
 - [x] Exponer la copia en Ajustes y probar el lector v1 con datos ficticios.
-- [ ] Verificar la compilación fullDebug y la instalación simultánea con Enhanced.
+- [x] Generar y subir la [primera APK fullDebug](https://github.com/ZeykerWR/Nuvio-Sakura/actions/runs/51845146762) desde el commit 8e0499dca.
+- [ ] Verificar la instalación simultánea con Enhanced.
 - [ ] Migrar en un dispositivo un perfil ficticio de Enhanced 1.1.0. Comprobar tras reiniciar los complementos y su orden, los nombres personalizados de catálogos AIOmetadata, el reproductor, idiomas, apariencia e integraciones. Probar sin red y con complementos inaccesibles.
 - [ ] Comprobar colecciones independientes, portadas y reproducción real. Revisar registros de red, plugins, reproductor y actualizador antes de distribuir.
 
@@ -20,5 +26,5 @@
 ## Después
 
 - [ ] Calendario, temporadas, géneros, etiquetas y estudios. Orden de franquicias y relleno opcional.
-- [ ] Evaluar el salto de openings y endings disponible en la base y medir el Anime4K existente en Android por GPU, temperatura y consumo.
+- [ ] Evaluar el salto de openings y endings disponible en la base.
 - [ ] Recomendaciones de AniList y estadísticas personales.
