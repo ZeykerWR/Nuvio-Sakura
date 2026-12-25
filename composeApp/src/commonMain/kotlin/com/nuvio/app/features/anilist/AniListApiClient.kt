@@ -33,6 +33,11 @@ internal class AniListApiClient(
     private var lastRequestAtEpochMs = 0L
     private var blockedUntilEpochMs = 0L
 
+    val seasons = SeasonCatalog(now) { query ->
+        val document = if (query.season == null) YEAR_QUERY else SEASON_QUERY
+        decodeSeasonPage(execute(document, query.variables(), scope = null, anonymous = true))
+    }
+
     suspend fun viewer(scope: AniListAuthScope): AniListViewer {
         val data = execute(VIEWER_QUERY, buildJsonObject { }, scope)
         val viewer = data["Viewer"]?.takeUnless { it is JsonNull } ?: throw AniListApiException(200, message = "Missing viewer")
@@ -124,17 +129,20 @@ internal class AniListApiClient(
         variables: JsonObject,
         scope: AniListAuthScope?,
         allowNotFound: Boolean = false,
+        anonymous: Boolean = false,
     ): JsonObject {
         var attempt = 0
         while (true) {
             attempt += 1
-            val token = if (scope != null) {
+            val token = if (anonymous) {
+                null
+            } else if (scope != null) {
                 store.checkScope(scope)
                 store.accessToken() ?: throw AniListAuthException(AniListAuthError.AUTHORIZATION_REVOKED)
             } else {
                 store.accessToken()
             }
-            awaitSlot()
+            awaitSlot(anonymous)
             val payload = buildJsonObject {
                 put("query", query)
                 put("variables", variables)
@@ -185,10 +193,11 @@ internal class AniListApiClient(
         }
     }
 
-    private suspend fun awaitSlot() {
+    private suspend fun awaitSlot(anonymous: Boolean) {
         throttle.withLock {
             val current = now()
-            val waitUntil = maxOf(lastRequestAtEpochMs + MIN_REQUEST_SPACING_MS, blockedUntilEpochMs)
+            val spacing = if (anonymous) 2_100L else MIN_REQUEST_SPACING_MS
+            val waitUntil = maxOf(lastRequestAtEpochMs + spacing, blockedUntilEpochMs)
             if (waitUntil > current) delay(waitUntil - current)
             lastRequestAtEpochMs = now()
         }
@@ -218,6 +227,16 @@ internal class AniListApiClient(
             "bannerImage genres averageScore isAdult title { userPreferred romaji english native } " +
             "coverImage { extraLarge large medium color } startDate { year month day } " +
             "nextAiringEpisode { episode airingAt }"
+
+        private val SEASON_QUERY = catalogQuery(
+            "SakuraSeason", "\$year: Int!, \$season: MediaSeason!", "seasonYear: \$year, season: \$season",
+        )
+        private val YEAR_QUERY = catalogQuery("SakuraYear", "\$start: String!", "startDate_like: \$start")
+
+        private fun catalogQuery(name: String, parameters: String, filter: String) =
+            "query $name($parameters, \$page: Int!) { Page(page: \$page, perPage: 24) { " +
+                "pageInfo { hasNextPage } media(type: ANIME, $filter, isAdult: false, " +
+                "sort: [POPULARITY_DESC, ID]) { $MEDIA_FIELDS } } }"
 
         private val ENTRY_FIELDS = "id mediaId status progress repeat score(format: POINT_100) updatedAt createdAt"
 
