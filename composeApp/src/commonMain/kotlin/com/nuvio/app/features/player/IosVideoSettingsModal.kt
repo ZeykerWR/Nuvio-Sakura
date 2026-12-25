@@ -260,7 +260,7 @@ internal fun IosVideoSettingsModal(
 }
 
 @Composable
-private fun ToggleRow(
+internal fun ToggleRow(
     title: String,
     description: String,
     checked: Boolean,
@@ -307,7 +307,7 @@ private fun PictureSlider(
 }
 
 @Composable
-private fun <T> OptionGroup(
+internal fun <T> OptionGroup(
     title: String,
     options: List<T>,
     selected: T,
@@ -368,7 +368,7 @@ private fun <T> OptionGroup(
 }
 
 @Composable
-private fun AnimeUpscalerPreset.localizedLabel(): String = stringResource(
+internal fun AnimeUpscalerPreset.localizedLabel(): String = stringResource(
     when (this) {
         AnimeUpscalerPreset.Off -> Res.string.player_anime_preset_off
         AnimeUpscalerPreset.Fast -> Res.string.player_anime_preset_fast
@@ -378,7 +378,7 @@ private fun AnimeUpscalerPreset.localizedLabel(): String = stringResource(
 )
 
 @Composable
-private fun AnimeUpscalerPreset.localizedDescription(): String = stringResource(
+internal fun AnimeUpscalerPreset.localizedDescription(): String = stringResource(
     when (this) {
         AnimeUpscalerPreset.Off -> Res.string.player_anime_preset_off_desc
         AnimeUpscalerPreset.Fast -> Res.string.player_anime_preset_fast_desc

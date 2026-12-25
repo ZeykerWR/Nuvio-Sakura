@@ -325,6 +325,7 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi(
                 contentTitle = title,
                 genres = playerMeta?.genres.orEmpty(),
                 country = playerMeta?.country,
+                parentMetaId = parentMetaId,
             )
         }
         val resolvedAutoEngine = resolvedAutoEngineState.value
@@ -766,7 +767,7 @@ private fun PlayerScreenRuntime.RenderPlayerControls(
                 { showUserRatingSheet = true }
             } else null,
             userRating = userRating,
-            onVideoSettingsClick = if (isIos || isAnimePlayback) {
+            onVideoSettingsClick = if (isIos || isAnimePlayback || !isLiveTvPlayback) {
                 {
                     showVideoSettingsModal = true
                     controlsVisible = true
@@ -1227,6 +1228,7 @@ private fun PlayerScreenRuntime.RenderPlayerModals() {
         },
         onVideoSettingsModalDismissed = { showVideoSettingsModal = false },
         animeEnhancementStatus = playbackSnapshot.animeEnhancement,
+        animeEnhancementLimit = playbackSnapshot.animeEnhancementLimit,
         showSourcesPanel = showSourcesPanel,
         sourceStreamsState = sourceStreamsState,
         contentTitle = title,

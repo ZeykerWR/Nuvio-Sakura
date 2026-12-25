@@ -120,22 +120,21 @@ internal fun PlaybackVideoSettings(
                 isTablet = isTablet,
             ) {
                 SettingsGroup(isTablet = isTablet) {
-                    SettingsSwitchRow(
-                        title = stringResource(Res.string.settings_playback_anime_upscale),
-                        description = stringResource(Res.string.settings_playback_anime_upscale_description),
-                        checked = settings.androidAnimeUpscaleEnabled,
+                    SettingsNavigationRow(
+                        title = stringResource(Res.string.player_anime_preset_title),
+                        description = stringResource(animePresetRes(settings.animePresetIndex)),
                         enabled = decoderEnabled,
                         isTablet = isTablet,
-                        onCheckedChange = PlayerSettingsRepository::setAndroidAnimeUpscaleEnabled,
+                        onClick = { showAnimePresetDialog = true },
                     )
                     SettingsGroupDivider(isTablet = isTablet)
                     SettingsSwitchRow(
-                        title = stringResource(Res.string.settings_playback_anime_line_sharpen),
-                        description = stringResource(Res.string.settings_playback_anime_line_sharpen_description),
-                        checked = settings.androidAnimeLineSharpenEnabled,
+                        title = stringResource(Res.string.player_anime_scope_all_media),
+                        description = stringResource(Res.string.player_anime_scope_all_media_desc),
+                        checked = settings.animeAllMedia,
                         enabled = decoderEnabled,
                         isTablet = isTablet,
-                        onCheckedChange = PlayerSettingsRepository::setAndroidAnimeLineSharpenEnabled,
+                        onCheckedChange = PlayerSettingsRepository::setAnimeAllMedia,
                     )
                 }
             }
@@ -371,6 +370,13 @@ private fun decoderPriorityRes(priority: Int): StringResource = when (priority) 
 
 @Composable
 private fun decoderPriorityLabel(priority: Int): String = stringResource(decoderPriorityRes(priority))
+
+private fun animePresetRes(index: Int): StringResource = when (index) {
+    1 -> Res.string.player_anime_preset_fast
+    2 -> Res.string.player_anime_preset_soft
+    3 -> Res.string.player_anime_preset_sharp
+    else -> Res.string.player_anime_preset_off
+}
 
 @Composable
 private fun AnimePresetDialog(

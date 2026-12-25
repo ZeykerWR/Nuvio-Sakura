@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_anime_limit_resolution">Above 1080p the player uses Fast.</string>
+    <string name="player_anime_limit_dropped_frames">Lowered because the video was dropping frames. Choose another mode to try again.</string>
+    <string name="player_anime_limit_heat">Lowered while the device is hot.</string>
+    <string name="player_anime_limit_exoplayer">ExoPlayer only has Fast. Switch to libmpv for the other modes.</string>
+</resources>

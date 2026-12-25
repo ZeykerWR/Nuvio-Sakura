@@ -1,6 +1,7 @@
 package com.nuvio.app.features.player.anime
 
 import com.nuvio.app.features.player.AnimeEnhancementStatus
+import com.nuvio.app.features.player.AnimeSharpenModeQuality
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -162,6 +163,58 @@ class MpvUserShaderTest {
             AnimeEnhancementStatus(true, true, 1920, 1080, 2560, 1440),
             plan.toAnimeEnhancementStatus(MpvTextureSize(1920, 1080), restore + darken + thin + finalSharpen, upscale),
         )
+    }
+
+    private fun chainPlan(preset: Int, width: Int, height: Int, outputWidth: Int, outputHeight: Int): MpvShaderPlan {
+        val passes = AnimeShaders.chain(preset, AnimeSharpenModeQuality).flatMap { shader ->
+            val source = File("src/androidMain/assets/anime4k/${shader.asset}").readText()
+            MpvUserShaderParser.parse(if (shader.minimumTarget) AnimeShaders.withMinimumUpscaleTarget(source) else source)
+        }
+        return MpvUserShaderParser.plan(passes, MpvTextureSize(width, height), MpvTextureSize(outputWidth, outputHeight))
+    }
+
+    private fun MpvShaderPlan.sizesOf(description: String): List<MpvTextureSize> =
+        passes.filter { it.pass.description.contains(description, ignoreCase = true) }.map { it.size }
+
+    @Test
+    fun sharpPresetRestoresAtScreenSizeInsteadOf4k() {
+        // 1080p on a 2772x1280 phone: the screen is only 1.19 times larger than the video.
+        val plan = chainPlan(preset = 3, width = 1920, height = 1080, outputWidth = 2276, outputHeight = 1280)
+        assertEquals(listOf(MpvTextureSize(2276, 1280)), plan.sizesOf("Nuvio-Downscale-Output"))
+        assertEquals(MpvTextureSize(2276, 1280), plan.outputSize)
+        val afterDownscale = plan.passes.dropWhile { it.pass.description != "Nuvio-Downscale-Output" }
+        assertEquals(1 + restore.size + finalSharpen.size, afterDownscale.size)
+        assertTrue(afterDownscale.all { it.size == MpvTextureSize(2276, 1280) })
+    }
+
+    @Test
+    fun mediumPresetsUpscaleOnceForSmallerRatiosAndTwiceForLargeOnes() {
+        val hd = chainPlan(preset = 2, width = 1280, height = 720, outputWidth = 2276, outputHeight = 1280)
+        assertEquals(MpvTextureSize(2276, 1280), hd.outputSize)
+        assertTrue(hd.passes.none { it.size.width > 2560 })
+
+        val sd = chainPlan(preset = 3, width = 854, height = 480, outputWidth = 2277, outputHeight = 1280)
+        assertEquals(1, sd.sizesOf("AutoDownscalePre-x4").size)
+        assertTrue(sd.sizesOf("Nuvio-Downscale-Output").isEmpty())
+        assertTrue(sd.outputSize.width in 2276..2278)
+    }
+
+    @Test
+    fun mediumPresetsDoNotUpscaleAgainOnA1080pScreen() {
+        listOf(2, 3).forEach { preset ->
+            val plan = chainPlan(preset, width = 1920, height = 1080, outputWidth = 1920, outputHeight = 1080)
+            assertEquals(MpvTextureSize(1920, 1080), plan.outputSize)
+            assertEquals(1, plan.passes.count { it.size == MpvTextureSize(3840, 2160) })
+        }
+    }
+
+    @Test
+    fun presetsUseDistinctFilesForDistinctSources() {
+        (0..3).forEach { preset ->
+            val chain = AnimeShaders.chain(preset, AnimeSharpenModeQuality)
+            assertEquals(chain.size, chain.map { it.fileName }.distinct().size)
+        }
+        assertTrue(AnimeShaders.chain(0, AnimeSharpenModeQuality).isEmpty())
     }
 
     @Test

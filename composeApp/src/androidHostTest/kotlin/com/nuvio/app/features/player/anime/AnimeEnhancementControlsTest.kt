@@ -5,14 +5,13 @@ import android.content.Context
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsOn
-import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.nuvio.app.core.ui.NuvioTheme
 import com.nuvio.app.features.player.AnimeEnhancementBadge
+import com.nuvio.app.features.player.AnimeEnhancementLimit
 import com.nuvio.app.features.player.AnimeEnhancementPanel
 import com.nuvio.app.features.player.AnimeEnhancementStatus
 import com.nuvio.app.features.player.PlayerSettingsRepository
@@ -25,7 +24,7 @@ import org.robolectric.annotation.Config
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
-import kotlin.test.assertTrue
+import kotlin.test.assertEquals
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class, qualifiers = "w891dp-h411dp")
@@ -67,7 +66,7 @@ class AnimeEnhancementControlsTest {
     }
 
     @Test
-    fun panelTogglesUpdateSettingsAndShowStatus() {
+    fun panelChangesThePresetAndShowsStatus() {
         PlayerSettingsRepository.ensureLoaded()
         compose.setContent {
             NuvioTheme {
@@ -75,7 +74,7 @@ class AnimeEnhancementControlsTest {
                 AnimeEnhancementPanel(
                     visible = true,
                     settings = settings,
-                    status = if (settings.androidAnimeUpscaleEnabled) {
+                    status = if (settings.animePresetIndex > 0) {
                         AnimeEnhancementStatus(false, true, 1280, 720, 2560, 1440)
                     } else {
                         null
@@ -84,16 +83,34 @@ class AnimeEnhancementControlsTest {
                 )
             }
         }
-        compose.onNodeWithText("Off").assertIsDisplayed()
-        val switches = compose.onAllNodes(isToggleable())
-        switches[0].assertIsOff()
-        switches[0].performClick()
+        compose.onNodeWithText("Soft & Clear").performScrollTo().performClick()
         compose.waitForIdle()
-        switches[0].assertIsOn()
-        assertTrue(PlayerSettingsRepository.uiState.value.androidAnimeUpscaleEnabled)
+        assertEquals(2, PlayerSettingsRepository.uiState.value.animePresetIndex)
+        assertEquals(2, PlayerSettingsStorage.loadAnimePresetIndex())
         compose.onNodeWithText("Active: 720p → 1440p").assertIsDisplayed()
-        switches[1].performClick()
+        compose.onNodeWithText("Line sharpening mode").assertDoesNotExist()
+
+        compose.onNodeWithText("No Anime4K processing").performScrollTo().performClick()
         compose.waitForIdle()
-        assertTrue(PlayerSettingsRepository.uiState.value.androidAnimeLineSharpenEnabled)
+        assertEquals(0, PlayerSettingsRepository.uiState.value.animePresetIndex)
+        compose.onNodeWithText("Active: 720p → 1440p").assertDoesNotExist()
+    }
+
+    @Test
+    fun panelExplainsWhyThePresetWasLowered() {
+        PlayerSettingsRepository.ensureLoaded()
+        PlayerSettingsRepository.setAnimePresetIndex(3)
+        compose.setContent {
+            NuvioTheme {
+                AnimeEnhancementPanel(
+                    visible = true,
+                    settings = PlayerSettingsRepository.uiState.value,
+                    status = null,
+                    onDismiss = {},
+                    limit = AnimeEnhancementLimit.Heat,
+                )
+            }
+        }
+        compose.onNodeWithText("Lowered while the device is hot.").assertIsDisplayed()
     }
 }
