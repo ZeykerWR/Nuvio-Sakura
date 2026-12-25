@@ -13,11 +13,12 @@
 
 - [x] Ocultar la entrada de TV en directo y aplicar un primer filtro visual en Inicio, Explorar, Biblioteca, catálogos y Búsqueda.
 - [ ] Resolver fichas ambiguas con AniList y referencias cruzadas. Evitar páginas vacías en catálogos mixtos, revisar filas de progreso, servidores y recomendaciones. Verificar que películas, OVAs, ONAs y especiales conservan sus fuentes.
-- [ ] Priorizar el proveedor AniList existente, revisar OAuth al coexistir con Enhanced y ofrecer títulos en inglés, romaji o japonés con alternativa si faltan traducciones.
+- [x] Preferir AniList en perfiles nuevos sin modificar la selección guardada.
+- [ ] Revisar OAuth al coexistir con Enhanced y ofrecer títulos en inglés, romaji o japonés con alternativa si faltan traducciones.
 - [ ] Diseñar Inicio con «Continuar», «Se emite hoy» y «Esta temporada». Mostrar episodio siguiente, hora local y formato sin adelantar imágenes ni sinopsis. Agrupar Biblioteca por estado de AniList.
 
 ## Después
 
 - [ ] Calendario, temporadas, géneros, etiquetas y estudios. Orden de franquicias y relleno opcional.
-- [ ] Evaluar el salto de openings y endings disponible en la base y medir Anime4K en Android por GPU, temperatura y consumo.
+- [ ] Evaluar el salto de openings y endings disponible en la base y medir el Anime4K existente en Android por GPU, temperatura y consumo.
 - [ ] Recomendaciones de AniList y estadísticas personales.

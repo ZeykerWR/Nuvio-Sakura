@@ -50,4 +50,4 @@ jobs:
           retention-days: 7
 
       - name: Test Sakura migration
-        run: ./gradlew :composeApp:testAndroidHostTest --tests '*Sakura*Test' -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore
+        run: ./gradlew :composeApp:testAndroidHostTest --tests '*Sakura*Test' --tests '*TrackingSourcesTest' -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore

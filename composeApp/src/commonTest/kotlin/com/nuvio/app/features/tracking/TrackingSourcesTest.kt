@@ -7,6 +7,12 @@ import kotlin.test.assertNull
 
 class TrackingSourcesTest {
     @Test
+    fun newProfilesPreferAniList() {
+        assertEquals(WatchProgressSource.ANILIST, WatchProgressSource.fromStorage(null))
+        assertEquals(LibrarySourceMode.ANILIST, librarySourceModeFromStorage(null))
+    }
+
+    @Test
     fun `stored legacy source names retain their meaning`() {
         assertEquals(WatchProgressSource.TRAKT, WatchProgressSource.fromStorage("TRAKT"))
         assertEquals(WatchProgressSource.NUVIO_SYNC, WatchProgressSource.fromStorage("NUVIO_SYNC"))

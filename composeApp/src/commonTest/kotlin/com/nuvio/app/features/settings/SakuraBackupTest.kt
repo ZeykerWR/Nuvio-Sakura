@@ -1,6 +1,7 @@
 package com.nuvio.app.features.settings
 
 import com.nuvio.app.core.sync.*
+import com.nuvio.app.features.home.SyncHomeCatalogPayload
 import kotlinx.serialization.json.*
 import kotlin.test.*
 
@@ -11,17 +12,23 @@ class SakuraBackupTest {
             {"format":"nuvio_settings_config","version":1,"app_version":"1.1.0",
              "includes_credentials":true,"future":42,"settings":{
               "addons":[{"url":"https://example.invalid/manifest.json","enabled":false}],
-              "home":{"catalogs":{"items":[{"key":"movie","custom_name":"Cine"},{"key":"series"}]}},
+              "home":{"catalogs":{"items":[
+                  {"addon_id":"demo","catalog_id":"movies","type":"movie","custom_title":"Cine","order":1},
+                  {"addon_id":"demo","catalog_id":"shows","type":"series","order":0,"future":2}]}},
               "player":{"bad":{"type":"int","value":{}},
-                        "language":{"type":"string","value":"ja"},
+                        "preferred_audio_language":{"type":"string","value":"ja"},
                         "options":{"type":"string","value":{"nested":[1,true]}}},
               "poster_card_style":{"size":2},"future":{"ignored":true}}}
         """.trimIndent()
         val backup = assertNotNull(SettingsBackupJson.parse("\uFEFF$input"))
         assertTrue(backup.includesSensitiveData)
+        val catalogs = backup.settings.getValue("home").jsonObject.getValue("catalogs")
+        val payload = Json { ignoreUnknownKeys = true }.decodeFromJsonElement<SyncHomeCatalogPayload>(catalogs)
+        assertEquals(listOf("series", "movie"), payload.items.sortedBy { it.order }.map { it.type })
+        assertEquals("Cine", payload.items.first().customTitle)
         val player = backup.settings.getValue("player").jsonObject
         assertNull(player.decodeSyncInt("bad"))
-        assertEquals("ja", player.decodeSyncString("language"))
+        assertEquals("ja", player.decodeSyncString("preferred_audio_language"))
         assertEquals("""{"nested":[1,true]}""", player.decodeSyncString("options"))
         assertEquals("""{"size":2}""", backup.settings.getValue("poster_card_style").payloadOrNull())
         val exported = SettingsBackupJson.encode(backup.settings, "1.1.0", "2026-01-01T00:00:00Z", true)
