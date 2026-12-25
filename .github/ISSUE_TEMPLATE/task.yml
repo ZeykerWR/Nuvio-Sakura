@@ -1,0 +1,30 @@
+name: Tarea de Sakura
+description: Coordinar una tarea de producto o desarrollo entre colaboradores.
+title: "[Sakura] "
+body:
+  - type: input
+    id: owner
+    attributes:
+      label: Responsable y rama
+      placeholder: Claude · claude/titulos
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Objetivo y archivos previstos
+      description: Indica qué cambia para el usuario y qué queda fuera.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencias y orden de integración
+      description: Identifica contratos compartidos y otras PR afectadas.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterio de aceptación
+      description: Explica cómo verificar el resultado con datos ficticios.
+    validations:
+      required: true

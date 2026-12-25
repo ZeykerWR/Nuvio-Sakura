@@ -29,7 +29,6 @@ scripts/build-distribution.sh
 asset
 scripts/scrape_android_compose_animation_docs.py
 tools
-AGENTS.md
 PERFORMANCE_FINDINGS.md
 scripts/*
 !scripts/sign-ios-device-app.py
@@ -37,3 +36,10 @@ iosApp/Configuration/DeviceSigning.local.json
 
 # Local MPVKit iOS build environment (sparse APFS image, see MPVKit docs)
 .mpvkit-build.sparseimage
+
+# Local assistant preferences, worktrees and device exports
+.claude/settings.local.json
+.claude/worktrees/
+.worktrees/
+nuvio-settings-*.json
+nuvio-collections-*.json
