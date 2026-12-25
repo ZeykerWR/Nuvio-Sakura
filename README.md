@@ -10,6 +10,12 @@ Sakura es una edición independiente de [Nuvio Mobile Enhanced](https://github.c
 
 [Estado de la APK](https://github.com/ZeykerWR/Nuvio-Sakura/actions/workflows/sakura.yml) · [Hoja de ruta](ROADMAP.md) · [Guía de colaboración](CONTRIBUTING.md)
 
+## Hacia dónde va Sakura
+
+La primera experiencia que queremos ofrecer es abrir **Explorar → Temporadas**, elegir cualquier año y recorrer invierno, primavera, verano, otoño o el año completo sin instalar AIOmetadata ni iniciar sesión. **Próximos estrenos** reunirá las obras anunciadas para lo que queda de año, el siguiente y las que aún no tienen fecha. El calendario mostrará la emisión de episodios en hora local.
+
+La [guía visual de tarjetas](docs/tarjetas.md) recoge el diseño previsto de Inicio y Explorar, desde las cuatro estaciones ilustradas hasta los accesos por estudios y décadas. Consulta la [especificación de descubrimiento](docs/descubrimiento.md) para ver cómo se podrán convertir los filtros en catálogos de Inicio.
+
 ## Qué cambia hoy
 
 | Área | Implementado en el código de Sakura |
@@ -28,7 +34,7 @@ Una película de anime puede llegar desde AIOmetadata como `movie` y una OVA com
 
 ## Probar Sakura
 
-Abre [Sakura Android](https://github.com/ZeykerWR/Nuvio-Sakura/actions/workflows/sakura.yml), elige una ejecución de `main` y busca **Nuvio-Sakura-debug.apk** en *Artifacts* cuando termine la compilación. GitHub requiere iniciar sesión para descargar el archivo. Es una compilación de prueba con firma de depuración. Una nueva ejecución puede usar una firma distinta. Guarda una copia antes de reinstalar.
+Abre [Sakura Android](https://github.com/ZeykerWR/Nuvio-Sakura/actions/workflows/sakura.yml), elige una ejecución de `main` y busca **androidApp-full-debug.apk** en *Artifacts* cuando termine la compilación. GitHub requiere iniciar sesión para descargar el archivo. Es una compilación de prueba con firma de depuración. Una nueva ejecución puede usar una firma distinta. Guarda una copia antes de reinstalar.
 
 Sakura no distribuye anime ni incluye cuentas personales. Necesitas tus propias fuentes y acceso autorizado al contenido.
 
